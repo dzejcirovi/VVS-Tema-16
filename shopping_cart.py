@@ -11,3 +11,10 @@ class Product:
 
         def ukupna_cijena(self):
             return self.kolicina*self.cijena
+
+class ShoppingCart():
+    def __init__(self, products=None):
+        self.products=products
+
+    def ukupno(self):
+        return sum(product.line_total() for product in self.products)
