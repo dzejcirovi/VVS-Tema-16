@@ -17,4 +17,7 @@ class ShoppingCart():
         self.products=products
 
     def ukupno(self):
-        return sum(product.line_total() for product in self.products)
+        return sum(product.ukupna_cijena() for product in self.products)
+
+    def add(self, product):
+        self.products.append(product)
