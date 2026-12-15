@@ -27,4 +27,11 @@ class ShoppingCart():
             if product.product_id==product_id:
                 return self.products.pop(index)
         raise ValueError("Proizvod nije u korpi.")
-    
+
+DISCOUNT_TRESHOLD=100
+DISCOUNT_RATE=0.1
+
+def popust(cijena):
+    if cijena>=DISCOUNT_TRESHOLD:
+        return cijena*(1-DISCOUNT_RATE)
+    return cijena;
