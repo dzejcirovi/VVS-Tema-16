@@ -1,6 +1,16 @@
 KATEGORIJE={"hrana","odjeca","tehnika","ostalo"}
 MAX_KOLICINA=99
 PODRZANE_VALUTE=("KM", "EUR")
+MESSAGES = {
+    "empty_cart": "Korpa je prazna. Dodajte proizvod prije plaćanja.",
+    "invalid_coupon": "Kupon nije važeći.",
+    "added": "Proizvod je dodat u korpu.",
+    "removed": "Proizvod je uklonjen iz korpe.",
+}
+
+
+def message(key):
+    return MESSAGES[key]
 def validacija_kolicine(kolicina):
     if isinstance(kolicina,bool) or not isinstance(kolicina,int):
         raise ValueError("Kolicina mora biti cijeli broj.")
@@ -42,11 +52,14 @@ class ShoppingCart():
 
     def add(self, product):
         self.products.append(product)
+        return message("added")
 
     def remove(self, product_id):
         for index, product in enumerate(self.products):
             if product.product_id==product_id:
-                return self.products.pop(index)
+                self.products.pop(index)
+                return message("removed")
+            
         raise ValueError("Proizvod nije u korpi.")
 
     def je_li_prazna(self):
@@ -54,7 +67,7 @@ class ShoppingCart():
 
     def opis(self):
         if self.je_li_prazna():
-            return "Korpa je prazna."
+            return message("empty_cart")
         linije =[]
 
         for product in self.products:
@@ -75,7 +88,8 @@ class ShoppingCart():
                 "postarina": 0,
                 "pdv": 0,
                 "ukupno": 0,
-                "items": "Korpa je prazna.",
+                "items": message("empty_cart")
+
 
 
             }
@@ -135,7 +149,7 @@ def validacija_kupona(kod):
         raise ValueError("Kupon nije validan.")
     normalizovano=str(kod).strip().upper()
     if normalizovano not in KUPONI:
-        raise ValueError("Kupon nije vazeci.")
+        raise ValueError(message("invalid_coupon"))
     return normalizovano
 
 def iskoristi_kupon(cijena, kod):
