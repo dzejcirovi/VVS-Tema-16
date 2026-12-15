@@ -1,3 +1,5 @@
+APP_NAME="ShoppingCart"
+APP_VERSION="1.0.0"
 KATEGORIJE={"hrana","odjeca","tehnika","ostalo"}
 MAX_KOLICINA=99
 PODRZANE_VALUTE=("KM", "EUR")
@@ -105,7 +107,7 @@ class ShoppingCart():
             "postarina": postarina,
             "pdv": pdv,
             "ukupno": finalna_cijena,
-            "items": self.describe(),
+            "items": self.opis(),
         }
     
 DISCOUNT_TRESHOLD=100
@@ -171,4 +173,12 @@ class Narudzba:
         self.order_id=f"ORD-{Narudzba._brojac}"
         self.korpa=korpa
         self.sazetak = korpa.racun()
+
+def potvrda_narudzbe(narudzba):
+    if narudzba.korpa.je_li_prazna():
+        return message("empty_cart")
+    return(
+        f"Narudžba {narudzba.order_id} je spremna. "
+        f"Iznos: {formatiranje_cijene(narudzba.sazetak['ukupno'])}."
+    )
         
