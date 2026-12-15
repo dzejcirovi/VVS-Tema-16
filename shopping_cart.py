@@ -56,3 +56,18 @@ def ukupni_trosak(cijena):
     poslije_popusta=popust(cijena)
     za_platiti= poslije_popusta+cijena_dostave(cijena)
     return round(za_platiti+taksa(za_platiti),2)
+
+
+KUPONI={
+"SAVE10":0.1,
+
+
+}
+
+def iskoristi_kupon(cijena, kod):
+    if not kod:
+        return cijena
+    postotak=KUPONI.get(str(kod).strip().upper())
+    if postotak is None:
+        return cijena
+    return cijena*(1-postotak)
