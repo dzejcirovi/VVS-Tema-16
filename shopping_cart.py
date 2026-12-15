@@ -47,6 +47,18 @@ class ShoppingCart():
                 return self.products.pop(index)
         raise ValueError("Proizvod nije u korpi.")
 
+    def opis(self):
+        linije =[]
+        for product in self.products:
+            linije.append(
+                f"{product.naziv} x{product.kolicina}= "
+                f"{formatiranje_cijene(product.ukupna_cijena(),product.valuta)}"
+
+
+            )
+        linije.append(f"Ukupno: {formatiranje_cijene(self.ukupno())}")
+        return "\n".join(linije)
+    
 DISCOUNT_TRESHOLD=100
 DISCOUNT_RATE=0.1
 
