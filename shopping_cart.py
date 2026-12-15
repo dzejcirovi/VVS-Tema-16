@@ -44,3 +44,8 @@ def cijena_dostave(cijena):
     if cijena<=0 or cijena>=FREE_SHIPPING_FROM:
         return 0
     return STANDARD_SHIPPING
+
+TAX_RATE=0.17
+
+def taksa(cijena):
+    return round(cijena*TAX_RATE,2)
