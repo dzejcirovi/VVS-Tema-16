@@ -94,3 +94,9 @@ def validacija_kupona(kod):
 def iskoristi_kupon(cijena, kod):
     normalizovano=validacija_kupona(kod)
     return cijena*(1-KUPONI[normalizovano])
+
+
+def formatiranje_cijene(cijena, valuta="KM"):
+    if valuta not in PODRZANE_VALUTE:
+        raise ValueError("Nepodrzana valuta.")
+    return f"{cijena:.2f} {valuta}"
