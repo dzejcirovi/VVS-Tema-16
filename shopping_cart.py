@@ -64,10 +64,14 @@ KUPONI={
 
 }
 
+def validacija_kupona(kod):
+    if kod is None or not str(kod).strip():
+        raise ValueError("Kupon nije validan.")
+    normalizovano=str(kod).strip().upper()
+    if normalizovano not in KUPONI:
+        raise ValueError("Kupon nije vazeci.")
+    return normalizovano
+
 def iskoristi_kupon(cijena, kod):
-    if not kod:
-        return cijena
-    postotak=KUPONI.get(str(kod).strip().upper())
-    if postotak is None:
-        return cijena
-    return cijena*(1-postotak)
+    normalizovano=validacija_kupona(kod)
+    return cijena*(1-normalizovano)
