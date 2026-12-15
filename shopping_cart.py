@@ -1,6 +1,6 @@
 KATEGORIJE={"hrana","odjeca","tehnika","ostalo"}
 MAX_KOLICINA=99
-
+PODRZANE_VALUTE=("KM", "EUR")
 def validacija_kolicine(kolicina):
     if isinstance(kolicina,bool) or not isinstance(kolicina,int):
         raise ValueError("Kolicina mora biti cijeli broj.")
@@ -12,18 +12,21 @@ def validacija_kolicine(kolicina):
 
 
 class Product:
-    def __init__(self, product_id, cijena, kolicina=1, kategorija="ostalo", naziv=""):
+    def __init__(self, product_id, cijena, kolicina=1, kategorija="ostalo", naziv="", valuta="KM"):
         if not  product_id:
             raise ValueError("Proizvod mora imati id.")
         if cijena<0:
             raise ValueError("Cijena ne moze biti negativna.")
         if kategorija not in KATEGORIJE:
             raise ValueError("Nepoznata kategorija.")
+        if valuta not in PODRZANE_VALUTE:
+            raise ValueError("Napodrzana valuta.")
         self.kategorija= kategorija
         self.kolicina=validacija_kolicine(kolicina)
         self.cijena=float(cijena)
         self.product_id=product_id
         self.naziv= naziv or product_id
+        self.valuta= valuta
 
     def ukupna_cijena(self):
         return self.kolicina*self.cijena
