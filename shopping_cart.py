@@ -21,3 +21,10 @@ class ShoppingCart():
 
     def add(self, product):
         self.products.append(product)
+
+    def remove(self, product_id):
+        for index, product in enumerate(self.products):
+            if product.product_id==product_id:
+                return self.products.pop(index)
+        raise ValueError("Proizvod nije u korpi.")
+    
