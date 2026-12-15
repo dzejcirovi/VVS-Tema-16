@@ -1,9 +1,15 @@
+KATEGORIJE={"hrana","odjeca","tehnika","ostalo"}
+
+
 class Product:
-    def __init__(self, product_id, cijena, kolicina=1):
+    def __init__(self, product_id, cijena, kolicina=1, kategorija="ostalo"):
         if not  product_id:
             raise ValueError("Proizvod mora imati id.")
         if cijena<0:
             raise ValueError("Cijena ne moze biti negativna.")
+        if kategorija not in KATEGORIJE:
+            raise ValueError("Nepoznata kategorija.")
+        self.kategorija= kategorija
         self.kolicina=kolicina
         self.cijena=float(cijena)
         self.product_id=product_id
