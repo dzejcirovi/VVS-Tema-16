@@ -35,3 +35,12 @@ def popust(cijena):
     if cijena>=DISCOUNT_TRESHOLD:
         return cijena*(1-DISCOUNT_RATE)
     return cijena;
+
+
+FREE_SHIPPING_FROM=200
+STANDARD_SHIPPING=10
+
+def cijena_dostave(cijena):
+    if cijena<=0 or cijena>=FREE_SHIPPING_FROM:
+        return 0
+    return STANDARD_SHIPPING
