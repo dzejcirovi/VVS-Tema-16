@@ -128,3 +128,14 @@ def formatiranje_cijene(cijena, valuta="KM"):
     if valuta not in PODRZANE_VALUTE:
         raise ValueError("Nepodrzana valuta.")
     return f"{cijena:.2f} {valuta}"
+
+
+class Narudzba:
+    _brojac=1000
+
+    def __init__(self, korpa):
+        Narudzba._brojac+=1
+        self.order_id=f"ORD-{Narudzba._brojac}"
+        self.korpa=korpa
+        self.sazetak = korpa.racun()
+        
