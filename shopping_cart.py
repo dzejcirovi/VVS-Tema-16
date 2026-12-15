@@ -1,4 +1,14 @@
 KATEGORIJE={"hrana","odjeca","tehnika","ostalo"}
+MAX_KOLICINA=99
+
+def validacija_kolicine(kolicina):
+    if isinstance(kolicina,bool) or not isinstance(kolicina,int):
+        raise ValueError("Kolicina mora biti cijeli broj.")
+    if kolicina<=0:
+        raise ValueError("Kolicina mora biti veca od nule.")
+    if kolicina>MAX_KOLICINA:
+        raise ValueError("Kolicina ne moze biti veca od 99.")
+    return kolicina
 
 
 class Product:
