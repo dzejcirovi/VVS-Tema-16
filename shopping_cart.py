@@ -20,17 +20,17 @@ class Product:
         if kategorija not in KATEGORIJE:
             raise ValueError("Nepoznata kategorija.")
         self.kategorija= kategorija
-        self.kolicina=kolicina
+        self.kolicina=validacija_kolicine(kolicina)
         self.cijena=float(cijena)
         self.product_id=product_id
         self.naziv= naziv or product_id
 
-        def ukupna_cijena(self):
-            return self.kolicina*self.cijena
+    def ukupna_cijena(self):
+        return self.kolicina*self.cijena
 
 class ShoppingCart():
     def __init__(self, products=None):
-        self.products=products
+        self.products=list(products or [])
 
     def ukupno(self):
         return sum(product.ukupna_cijena() for product in self.products)
@@ -70,7 +70,7 @@ def taksa(cijena):
 
 def ukupni_trosak(cijena):
     poslije_popusta=popust(cijena)
-    za_platiti= poslije_popusta+cijena_dostave(cijena)
+    za_platiti= poslije_popusta+cijena_dostave(poslije_popusta)
     return round(za_platiti+taksa(za_platiti),2)
 
 
@@ -90,4 +90,4 @@ def validacija_kupona(kod):
 
 def iskoristi_kupon(cijena, kod):
     normalizovano=validacija_kupona(kod)
-    return cijena*(1-normalizovano)
+    return cijena*(1-KUPONI[normalizovano])
