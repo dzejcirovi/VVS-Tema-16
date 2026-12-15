@@ -36,6 +36,8 @@ class ShoppingCart():
         self.products=list(products or [])
 
     def ukupno(self):
+        if self.je_li_prazna():
+            return 0
         return sum(product.ukupna_cijena() for product in self.products)
 
     def add(self, product):
@@ -47,8 +49,14 @@ class ShoppingCart():
                 return self.products.pop(index)
         raise ValueError("Proizvod nije u korpi.")
 
+    def je_li_prazna(self):
+        return len(self.products)==0
+
     def opis(self):
+        if self.je_li_prazna():
+            return "Korpa je prazna."
         linije =[]
+
         for product in self.products:
             linije.append(
                 f"{product.naziv} x{product.kolicina}= "
@@ -60,6 +68,17 @@ class ShoppingCart():
         return "\n".join(linije)
 
     def racun(self):
+        if self.je_li_prazna():
+            return{
+                "cijena": 0,
+                "snizeno": 0,
+                "postarina": 0,
+                "pdv": 0,
+                "ukupno": 0,
+                "items": "Korpa je prazna.",
+
+
+            }
         cijena = self.ukupno()
         snizeno= popust(cijena)
         postarina=cijena_dostave(snizeno)
@@ -67,11 +86,11 @@ class ShoppingCart():
         pdv=taksa(za_platiti)
         finalna_cijena=round(za_platiti+pdv,2)
         return{
-            "subtotal": cijena,
-            "discounted": snizeno,
-            "shipping": postarina,
-            "tax": pdv,
-            "total": finalna_cijena,
+            "cijena": cijena,
+            "snizeno": snizeno,
+            "postarina": postarina,
+            "pdv": pdv,
+            "ukupno": finalna_cijena,
             "items": self.describe(),
         }
     
