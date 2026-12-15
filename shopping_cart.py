@@ -49,3 +49,10 @@ TAX_RATE=0.17
 
 def taksa(cijena):
     return round(cijena*TAX_RATE,2)
+
+
+
+def ukupni_trosak(cijena):
+    poslije_popusta=popust(cijena)
+    za_platiti= poslije_popusta+cijena_dostave(cijena)
+    return round(za_platiti+taksa(za_platiti),2)
