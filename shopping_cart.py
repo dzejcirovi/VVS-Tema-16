@@ -2,7 +2,7 @@ KATEGORIJE={"hrana","odjeca","tehnika","ostalo"}
 
 
 class Product:
-    def __init__(self, product_id, cijena, kolicina=1, kategorija="ostalo"):
+    def __init__(self, product_id, cijena, kolicina=1, kategorija="ostalo", naziv=""):
         if not  product_id:
             raise ValueError("Proizvod mora imati id.")
         if cijena<0:
@@ -13,7 +13,7 @@ class Product:
         self.kolicina=kolicina
         self.cijena=float(cijena)
         self.product_id=product_id
-
+        self.naziv= naziv or product_id
 
         def ukupna_cijena(self):
             return self.kolicina*self.cijena
