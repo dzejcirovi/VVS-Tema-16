@@ -58,6 +58,22 @@ class ShoppingCart():
             )
         linije.append(f"Ukupno: {formatiranje_cijene(self.ukupno())}")
         return "\n".join(linije)
+
+    def racun(self):
+        cijena = self.ukupno()
+        snizeno= popust(cijena)
+        postarina=cijena_dostave(snizeno)
+        za_platiti= snizeno+postarina
+        pdv=taksa(za_platiti)
+        finalna_cijena=round(za_platiti+pdv,2)
+        return{
+            "subtotal": cijena,
+            "discounted": snizeno,
+            "shipping": postarina,
+            "tax": pdv,
+            "total": finalna_cijena,
+            "items": self.describe(),
+        }
     
 DISCOUNT_TRESHOLD=100
 DISCOUNT_RATE=0.1
