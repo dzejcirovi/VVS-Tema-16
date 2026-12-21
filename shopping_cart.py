@@ -115,7 +115,7 @@ DISCOUNT_RATE=0.1
 
 def popust(cijena):
     if cijena>=DISCOUNT_TRESHOLD:
-        return cijena*(1-DISCOUNT_RATE)
+        return round(cijena*(1-DISCOUNT_RATE),2)
     return cijena;
 
 
