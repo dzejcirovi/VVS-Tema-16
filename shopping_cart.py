@@ -112,12 +112,14 @@ class ShoppingCart():
     
 DISCOUNT_TRESHOLD=100
 DISCOUNT_RATE=0.1
+VELIKI_TRESHOLD=500
+VELIKI_RATE=0.2
 
 def popust(cijena):
-    if cijena>=DISCOUNT_TRESHOLD:
-        return round(cijena*(1-DISCOUNT_RATE),2)
-    return cijena;
-
+    if cijena >= DISCOUNT_TRESHOLD:
+        stopa = VELIKI_RATE if cijena >= VELIKI_TRESHOLD else DISCOUNT_RATE
+        return round(cijena * (1 - stopa), 2)
+    return cijena
 
 FREE_SHIPPING_FROM=200
 STANDARD_SHIPPING=10

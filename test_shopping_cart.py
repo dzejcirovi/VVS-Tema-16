@@ -18,6 +18,8 @@ from shopping_cart import (
         (100, 90),      # tačno na pragu, ovdje je nastala regresija
         (101, 90.9),    # odmah iznad praga
         (150, 135),
+        (499, 449.1),   # ispod praga za veliku korpu
+        (500, 400),     # od 500 popust je 20 %
     ],
 )
 def test_popust(cijena, ocekivano):
