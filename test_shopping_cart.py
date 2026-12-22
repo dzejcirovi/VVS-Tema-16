@@ -50,3 +50,7 @@ def test_kupon_save10():
 def test_nepoznat_kupon_se_odbija():
     with pytest.raises(ValueError):
         validacija_kupona("NEPOSTOJI")
+
+
+def test_popust_se_zaokruzuje():
+    assert popust(100.55) == 90.5
